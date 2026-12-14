@@ -40,13 +40,13 @@ function getData(uri, list) {
 function makeRow(container) {
     const cubicFeet = ((container['height'] * container['width'] * container['depth']) / 1728)
         .toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})
-    const preferredClass = ${PREFERRED_CONTAINERS}.includes(container["uri"]) ? 'preferred' : null
+    const isPreferred = ${PREFERRED_CONTAINERS}.includes(container["uri"])
     const inputId = container['uri'].split('/').slice(-1)
     // Screen readers skip the emoji and read "(preferred)" instead
-    const preferredMark = preferredClass
+    const preferredMark = isPreferred
         ? '<span class="preferred-icon" aria-hidden="true">&#x2705;</span><span class="visually-hidden"> (preferred)</span>'
         : ''
-    const row = `<tr class="${preferredClass}">
+    const row = `<tr${isPreferred ? ' class="preferred"' : ''}>
                     <td class="input">
                         <input class="count" type="number" min="0" id="${inputId}" aria-labelledby="count-heading box-${inputId}">
                     </td>
