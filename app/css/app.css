@@ -1,3 +1,13 @@
+/* Header brand title is h1, but keep styling the same as RAC style library */
+.header__brand-heading {
+  font-size: inherit;
+  margin: 0;
+}
+
+.header__brand-heading .header__brand-title {
+  display: block;
+}
+
 .container--grid {
   grid-column: 2 / span 10
 }
