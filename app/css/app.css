@@ -35,15 +35,28 @@ tr.preferred>td:nth-child(2):after {
 }
 
 .calculator {
+  grid-column: 1 / -1;
   max-height: 5em;
   background: #f5f5f5;
   position: sticky;
   bottom: 0em;
 }
 
+/* Use the RAC Style library h2 styles */
 .calculator__text {
+  color: hsl(214, 49%, 19%);
+  font-family: "Lato", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
   margin: 10px 0;
   padding: 0;
+}
+
+@media screen and (min-width: 64em) {
+  .calculator__text {
+    font-size: 28px;
+  }
 }
 
 .count {
