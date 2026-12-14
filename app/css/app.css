@@ -33,8 +33,7 @@
   width: 100%;
 }
 
-tr.preferred>th:nth-child(2):after {
-  content: "\2705";
+.preferred-icon {
   margin-left: .5em;
 }
 

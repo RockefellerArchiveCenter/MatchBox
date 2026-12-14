@@ -42,11 +42,15 @@ function makeRow(container) {
         .toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})
     const preferredClass = ${PREFERRED_CONTAINERS}.includes(container["uri"]) ? 'preferred' : null
     const inputId = container['uri'].split('/').slice(-1)
+    // Screen readers skip the emoji and read "(preferred)" instead
+    const preferredMark = preferredClass
+        ? '<span class="preferred-icon" aria-hidden="true">&#x2705;</span><span class="visually-hidden"> (preferred)</span>'
+        : ''
     const row = `<tr class="${preferredClass}">
                     <td class="input">
                         <input class="count" type="number" min="0" id="${inputId}" aria-labelledby="count-heading box-${inputId}">
                     </td>
-                    <th scope="row" id="box-${inputId}">${container['name']}</th>
+                    <th scope="row" id="box-${inputId}">${container['name']}${preferredMark}</th>
                     <td>${container['depth']}</td>
                     <td>${container['width']}</td>
                     <td>${container['height']}</td>
