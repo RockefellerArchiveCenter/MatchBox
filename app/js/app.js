@@ -42,9 +42,9 @@ function makeRow(container) {
         .toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})
     const isPreferred = ${PREFERRED_CONTAINERS}.includes(container["uri"])
     const inputId = container['uri'].split('/').slice(-1)
-    // Screen readers skip the emoji and read "(preferred)" instead
+    // Screen readers read the emoji as "Preferred".
     const preferredMark = isPreferred
-        ? '<span class="preferred-icon" aria-hidden="true">&#x2705;</span><span class="visually-hidden"> (preferred)</span>'
+        ? '&nbsp;<span class="preferred-icon" role="img" aria-label="Preferred">&#x2705;</span>'
         : ''
     const row = `<tr${isPreferred ? ' class="preferred"' : ''}>
                     <td class="input">
@@ -141,6 +141,7 @@ $(document).ajaxStop(function() {
     // show the completed table
     $("#results").fadeIn();
     $("#clear-count").show()
+    $(".table-key").show()
 
     table.draw();
 

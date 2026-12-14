@@ -16,8 +16,22 @@
   grid-column: 2 / span 10
 }
 
-.results__table, .count__button {
+.results__table, .count__button, .table-key {
   display: none;
+}
+
+/* Clear Counts on the left, the checkmark key on the right */
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* With the following space, the same gap as the checkmark in the rows */
+.table-key__icon {
+  margin-right: .25em;
 }
 
 .section__dimensions {
@@ -34,7 +48,7 @@
 }
 
 .preferred-icon {
-  margin-left: .5em;
+  margin-left: .25em;
 }
 
 .calculator {
