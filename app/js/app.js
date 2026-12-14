@@ -62,9 +62,9 @@ function makeRow(container) {
 // Custom filtering function which will search data in column four between two values
 $.fn.dataTable.ext.search.push(
     function(settings, data, dataIndex) {
-        let minHeight = parseInt($('#height').val(), 10);
-        let minWidth = parseInt($('#width').val(), 10);
-        let minDepth = parseInt($('#depth').val(), 10);
+        let minHeight = parseFloat($('#height').val());
+        let minWidth = parseFloat($('#width').val());
+        let minDepth = parseFloat($('#depth').val());
         let height = parseFloat(data[4]) || 0; // use data for the height column
         let width = parseFloat(data[3]) || 0; // use data for the width column
         let depth = parseFloat(data[2]) || 0; // use data for the depth column
