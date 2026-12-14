@@ -130,6 +130,10 @@ $(document).ajaxStop(function() {
         "order": [
             [1, 'asc']
         ], // sets default sorts as title column, ascending
+        // Count column is not sortable
+        "columnDefs": [
+            {"targets": 0, "orderable": false}
+        ],
         "paging": false, // removes paging
         "sDom": "lrti", // disables the search box
         fixedHeader: true
