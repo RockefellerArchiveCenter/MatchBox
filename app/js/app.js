@@ -97,10 +97,16 @@ function debounce(fn, delay) {
     };
 }
 
-// Calculates total cubic feet
+// All count inputs, including rows hidden by the dimension filter.
+function countInputs() {
+    return $($('#results').DataTable().rows().nodes()).find('.count');
+}
+
+// Calculates total cubic feet of every box counted, including rows hidden
+// by the filter, so filtering to find another box doesn't drop earlier counts
 function calculate() {
     var totalCubicFeet = parseFloat('0.0')
-    $('.count').each(function(i, obj) {
+    countInputs().each(function(i, obj) {
         cubicFeet = parseFloat($(obj).parents('tr').children('td').last().text());
         totalCubicFeet += (obj.value * cubicFeet)
     });
@@ -147,8 +153,9 @@ $(document).ajaxStop(function() {
   // Cubic footage calculator functions
   $('.count').on('input', debounce(calculate, ANNOUNCE_DELAY));
 
+  // Clear hidden rows, so old counts don't come back when the filter changes
   $('#clear-count').on('click', function(){
-    $('.count').val("");
+    countInputs().val("");
     calculate();
   });
 });
