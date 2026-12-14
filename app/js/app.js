@@ -44,9 +44,9 @@ function makeRow(container) {
     const inputId = container['uri'].split('/').slice(-1)
     const row = `<tr class="${preferredClass}">
                     <td class="input">
-                        <input class="count" type="number" min="0" id="${inputId}">
+                        <input class="count" type="number" min="0" id="${inputId}" aria-labelledby="count-heading box-${inputId}">
                     </td>
-                    <td>${container['name']}</td>
+                    <th scope="row" id="box-${inputId}">${container['name']}</th>
                     <td>${container['depth']}</td>
                     <td>${container['width']}</td>
                     <td>${container['height']}</td>

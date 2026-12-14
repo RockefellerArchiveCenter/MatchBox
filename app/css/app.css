@@ -33,7 +33,7 @@
   width: 100%;
 }
 
-tr.preferred>td:nth-child(2):after {
+tr.preferred>th:nth-child(2):after {
   content: "\2705";
   margin-left: .5em;
 }
