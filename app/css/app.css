@@ -12,10 +12,11 @@
 
 .inputs {
   justify-content: space-between;
+  gap: 20px;
 }
 
 .inputs__wrapper {
-  padding: 0 10px;
+  width: 100%;
 }
 
 tr.preferred>td:nth-child(2):after {

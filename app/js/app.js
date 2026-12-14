@@ -38,7 +38,7 @@ function makeRow(container) {
     const preferredClass = ${PREFERRED_CONTAINERS}.includes(container["uri"]) ? 'preferred' : null
     const inputId = container['uri'].split('/').slice(-1)
     const row = `<tr class="${preferredClass}">
-                    <td>
+                    <td class="input">
                         <input class="count" type="number" min="0" id="${inputId}">
                     </td>
                     <td>${container['name']}</td>
