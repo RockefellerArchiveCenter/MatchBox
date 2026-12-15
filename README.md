@@ -36,9 +36,9 @@ The following routes need to have CORS requesting enabled:
 3.  Run the container, passing configuration values as environment variables:
 
         docker run -p 80:80 \
-          -e BASEURL:http://localhost:8089 \
-          -e API_TOKEN:81ee42992541795ad7cee5b5701a632fd43a61831b1768cab88e921e3a983e27 \
-          -e PREFERRED_CONTAINERS:"['/container_profiles/1","/container_profiles/2']" \
+          -e BASEURL=http://localhost:8089 \
+          -e API_TOKEN=81ee42992541795ad7cee5b5701a632fd43a61831b1768cab88e921e3a983e27 \
+          -e PREFERRED_CONTAINERS='["/container_profiles/1","/container_profiles/2"]' \
           matchbox
 
 The `API_TOKEN` should be a non-expiring session token from ArchivesSpace. To get this token, use a `expiring=false` 
