@@ -1,9 +1,37 @@
+/* Header brand title is h1, but keep styling the same as RAC style library */
+.header__brand-heading {
+  font-size: inherit;
+  margin: 0;
+}
+
+.header__brand-heading .header__brand-title {
+  display: block;
+}
+
+.alerts {
+  grid-column: 1 / -1;
+}
+
 .container--grid {
   grid-column: 2 / span 10
 }
 
-.results__table, .count__button {
+.results__table, .count__button, .table-key {
   display: none;
+}
+
+/* Clear Counts on the left, the checkmark key on the right */
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* With the following space, the same gap as the checkmark in the rows */
+.table-key__icon {
+  margin-right: .25em;
 }
 
 .section__dimensions {
@@ -12,27 +40,40 @@
 
 .inputs {
   justify-content: space-between;
+  gap: 20px;
 }
 
 .inputs__wrapper {
-  padding: 0 10px;
+  width: 100%;
 }
 
-tr.preferred>td:nth-child(2):after {
-  content: "\2705";
-  margin-left: .5em;
+.preferred-icon {
+  margin-left: .25em;
 }
 
 .calculator {
+  grid-column: 1 / -1;
   max-height: 5em;
   background: #f5f5f5;
   position: sticky;
   bottom: 0em;
 }
 
+/* Use the RAC Style library h2 styles */
 .calculator__text {
+  color: hsl(214, 49%, 19%);
+  font-family: "Lato", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
   margin: 10px 0;
   padding: 0;
+}
+
+@media screen and (min-width: 64em) {
+  .calculator__text {
+    font-size: 28px;
+  }
 }
 
 .count {

@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>MatchBox</title>
-    <link rel="stylesheet" type="text/css" href="https://assets.rockarch.org/v1.0.4/main.min.css">
+    <link rel="stylesheet" type="text/css" href="https://assets.rockarch.org/v2.2.1/main.min.css">
     <link href="vendor/DataTables/datatables.min.css" rel="stylesheet">
     <link href="css/app.css" rel="stylesheet">
   </head>
@@ -24,7 +24,7 @@
       <div class="wrapper">
         <div class="container flex">
           <div class="header__brand header__brand--text">
-            <a href="/" class="header__brand-title">Matchbox</a>
+            <h1 class="header__brand-heading"><a href="/" class="header__brand-title">MatchBox</a></h1>
             <div class="header__brand-subtitle">
               Thinking inside the box
             </div>
@@ -32,38 +32,42 @@
         </div>
       </div>
     </header>
-    <main class="grid mb-30">
-      <div class="container--grid">
+    <main class="grid">
+      <div id="alerts" class="alerts" role="alert"></div>
+      <div class="container--grid mb-30">
         <div class="grid">
           <div class="section__dimensions my-30">
             <h2>Minimum Box Dimensions</h2>
             <div class="flex inputs">
-              <div class="inputs__wrapper">
+              <div class="inputs__wrapper input">
                 <label for="depth">Depth (in inches)</label>
-                <input type="text" id="depth">
+                <input type="text" inputmode="decimal" id="depth">
               </div>
-              <div class="inputs__wrapper">
+              <div class="inputs__wrapper input">
                 <label for="width">Width (in inches)</label>
-                <input type="text" id="width">
+                <input type="text" inputmode="decimal" id="width">
               </div>
-              <div class="inputs__wrapper">
+              <div class="inputs__wrapper input">
                 <label for="height">Height (in inches)</label>
-                <input type="text" id="height">
+                <input type="text" inputmode="decimal" id="height">
               </div>
             </div>
           </div>
         </div>
 
-        <div id="loading" class="wrapper" aria-label="loading">
-          <img alt="" src="img/loading.gif" />
+        <div id="loading" class="wrapper">
+          <img alt="Loading" src="img/loading.gif" />
         </div>
 
-        <button class="btn btn--blue btn--sm count__button" id="clear-count">Clear Counts</button>
+        <div class="table-actions">
+          <button class="btn btn--blue btn--sm count__button" id="clear-count">Clear Counts</button>
+          <p class="table-key"><span class="table-key__icon" role="img" aria-label="Checkmark">&#x2705;</span> Preferred box size</p>
+        </div>
         <div class="table-responsive">
           <table id="results" class="table table-striped" width="100%">
             <thead>
               <tr>
-                <th>Count</th>
+                <th><span id="count-heading">Count</span></th>
                 <th>Name</th>
                 <th>Depth</th>
                 <th>Width</th>
@@ -76,10 +80,10 @@
           </table>
         </div>
       </div>
+      <div class="calculator wrapper">
+        <p class="calculator__text" role="status" aria-atomic="true"><span id="total-cubic-feet">0.00</span> total cubic feet</p>
+      </div>
     </main>
-    <div class="calculator wrapper">
-      <h2 class="calculator__text" aria-live="polite"><span id="total-cubic-feet">0</span> total cubic feet </h2>
-    </div>
 
     <script src="vendor/jQuery/jquery-3.7.1.min.js"></script>
     <script src="vendor/DataTables/datatables.min.js"></script>
